@@ -531,7 +531,7 @@
       .roadmap {
         margin-top: 40px;
         display: grid;
-        grid-template-columns: repeat(7, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 0;
         border: 1px solid var(--line);
         border-radius: 16px;
@@ -542,11 +542,17 @@
       .road-step {
         padding: 16px 14px;
         border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
         position: relative;
       }
 
+      .road-step:nth-child(4n),
       .road-step:last-child {
         border-right: none;
+      }
+
+      .road-step:nth-child(n + 5) {
+        border-bottom: none;
       }
 
       .road-step .mono {
@@ -1388,6 +1394,7 @@
               <div class="road-step done" role="listitem"><span class="mono">05 · done</span><b>AWS</b></div>
               <div class="road-step now" role="listitem"><span class="mono">06 · now</span><b>K8s &amp; Microservices</b></div>
               <div class="road-step now" role="listitem"><span class="mono">07 · now</span><b>Prometheus &amp; Grafana</b></div>
+              <div class="road-step" role="listitem"><span class="mono">08 · next</span><b>Ansible &amp; Terraform</b></div>
             </div>
             <div class="legend">
               <span><i style="background: var(--teal)"></i>Comfortable</span>
