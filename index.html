@@ -1357,7 +1357,7 @@
           </div>
 
           <div class="stats reveal">
-            <div class="stat"><b data-count="250">250+</b><span>LeetCode problems in Java</span></div>
+            <div class="stat"><b data-count="253" data-leetcode-solved>253</b><span>LeetCode problems in Java</span></div>
             <div class="stat"><b>8.1</b><span>CGPA, 2026 graduate</span></div>
             <div class="stat"><b>6</b><span>Internships</span></div>
             <div class="stat"><b>4</b><span>Featured builds</span></div>
@@ -1876,6 +1876,26 @@
           sections.forEach(function (s) {
             so.observe(s);
           });
+        }
+        // live LeetCode solved count from stats.json (updated by GitHub Actions)
+        var lcNodes = document.querySelectorAll("[data-leetcode-solved]");
+        if (lcNodes.length && window.fetch) {
+          fetch("./stats.json", { cache: "no-cache" })
+            .then(function (r) {
+              return r.ok ? r.json() : null;
+            })
+            .then(function (data) {
+              var lc = data && data.leetcode;
+              if (!lc || typeof lc.solved !== "number") return;
+              lcNodes.forEach(function (el) {
+                el.textContent = String(lc.solved);
+                el.setAttribute("data-count", String(lc.solved));
+                if (typeof lc.easy === "number" && typeof lc.medium === "number" && typeof lc.hard === "number") {
+                  el.title = lc.easy + " Easy · " + lc.medium + " Medium · " + lc.hard + " Hard";
+                }
+              });
+            })
+            .catch(function () {});
         }
       })();
     </script>

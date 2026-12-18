@@ -1,0 +1,111 @@
+name: Update LeetCode Stats
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch LeetCode solved count
+        env:
+          LEETCODE_USERNAME: densilraja
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import json
+          import os
+          import sys
+          import urllib.request
+
+          username = os.environ["LEETCODE_USERNAME"]
+          payload = json.dumps({
+              "query": """
+                query userProblemsSolved($username: String!) {
+                  matchedUser(username: $username) {
+                    submitStatsGlobal {
+                      acSubmissionNum {
+                        difficulty
+                        count
+                      }
+                    }
+                  }
+                }
+              """,
+              "variables": {"username": username},
+          }).encode("utf-8")
+
+          req = urllib.request.Request(
+              "https://leetcode.com/graphql",
+              data=payload,
+              headers={
+                  "Content-Type": "application/json",
+                  "User-Agent": "Mozilla/5.0",
+                  "Referer": "https://leetcode.com/",
+              },
+              method="POST",
+          )
+
+          with urllib.request.urlopen(req, timeout=15) as resp:
+              body = json.loads(resp.read().decode("utf-8"))
+
+          user = (body.get("data") or {}).get("matchedUser")
+          if not user:
+              print(f"LeetCode user '{username}' not found or blocked: {body}", file=sys.stderr)
+              sys.exit(1)
+
+          counts = {
+              item["difficulty"].lower(): int(item["count"])
+              for item in user["submitStatsGlobal"]["acSubmissionNum"]
+          }
+
+          new_counts = {
+              "solved": counts["all"],
+              "easy": counts["easy"],
+              "medium": counts["medium"],
+              "hard": counts["hard"],
+          }
+
+          path = "stats.json"
+          if os.path.exists(path):
+              with open(path, "r", encoding="utf-8") as f:
+                  existing = (json.load(f).get("leetcode") or {})
+              old_counts = {k: existing.get(k) for k in new_counts}
+              if old_counts == new_counts:
+                  print(f"No change ({new_counts['solved']} solved).")
+                  sys.exit(0)
+
+          data = {
+              "leetcode": {
+                  "username": username,
+                  **new_counts,
+                  "updatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              }
+          }
+
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2)
+              f.write("\n")
+
+          print(f"Updated stats.json: {new_counts}")
+          PY
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet stats.json && [ -z "$(git ls-files --others --exclude-standard stats.json)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.json
+          git commit -m "chore: update LeetCode solved count"
+          git push
