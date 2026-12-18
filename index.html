@@ -14,7 +14,7 @@
       content="Java, Spring Boot, REST APIs, SQL, and DevOps. Projects, experience and resume."
     />
     <meta name="theme-color" content="#f8fafc" />
-    <link rel="icon" type="image/x-icon" href="./dr-favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -162,12 +162,13 @@
         border-radius: 9px;
         display: grid;
         place-items: center;
-        background: var(--ink);
-        color: var(--paper);
-        font-family: var(--serif);
-        font-size: 1.05rem;
-        font-weight: 700;
-        font-style: normal;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: #fff;
+      }
+
+      .brand-mark svg {
+        width: 17px;
+        height: 17px;
       }
 
       .nav-links {
@@ -1278,7 +1279,11 @@
     <header id="top">
       <div class="wrap nav">
         <a href="#top" class="brand" aria-label="Densil Raja, home">
-          <span class="brand-mark">D</span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 8.5L11 12.5L6.5 16.5M13 16.5H17.5" />
+            </svg>
+          </span>
           <span>Densil Raja</span>
         </a>
 
