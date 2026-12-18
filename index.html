@@ -11,7 +11,7 @@
     <meta property="og:title" content="Densil Raja | Java Backend Developer" />
     <meta
       property="og:description"
-      content="Java, Spring Boot, REST APIs, SQL, and DevOps. Projects, experience and resumes."
+      content="Java, Spring Boot, REST APIs, SQL, and DevOps. Projects, experience and resume."
     />
     <meta name="theme-color" content="#f8fafc" />
     <link rel="icon" type="image/x-icon" href="./dr-favicon.ico" />
@@ -327,47 +327,6 @@
         flex-wrap: wrap;
         gap: 12px;
         margin-top: 34px;
-      }
-
-      .resume-menu {
-        position: relative;
-      }
-
-      .resume-pop {
-        position: absolute;
-        top: calc(100% + 8px);
-        left: 0;
-        min-width: 250px;
-        padding: 8px;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        box-shadow: var(--shadow);
-        display: none;
-        z-index: 20;
-      }
-
-      .resume-menu.open .resume-pop {
-        display: block;
-      }
-
-      .resume-pop a {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 10px 12px;
-        border-radius: 9px;
-        font-size: 0.92rem;
-      }
-
-      .resume-pop a:hover {
-        background: var(--paper-2);
-      }
-
-      .resume-pop small {
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.72rem;
       }
 
       .id-card {
@@ -1361,16 +1320,10 @@
                   See my work
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
                 </a>
-                <div class="resume-menu" id="resumeMenu">
-                  <button class="btn" id="resumeBtn" aria-haspopup="true" aria-expanded="false">
-                    Download resume
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6" /></svg>
-                  </button>
-                  <div class="resume-pop" role="menu">
-                    <a href="java.pdf" download="Densil_Raja_Java_Backend_Resume.pdf" role="menuitem">Java Backend resume <small>PDF</small></a>
-                    <a href="devops.pdf" download="Densil_Raja_DevOps_Resume.pdf" role="menuitem">DevOps resume <small>PDF</small></a>
-                  </div>
-                </div>
+                <a href="resume.pdf" download="Irudhaya_Densil_Raja_J_Resume.pdf" class="btn">
+                  Download resume
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14" /></svg>
+                </a>
                 <a href="https://github.com/densilraja" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
               </div>
             </div>
@@ -1843,19 +1796,6 @@
             links.classList.remove("open");
             menuBtn.setAttribute("aria-expanded", "false");
           }
-        });
-
-        // resume dropdown
-        var rm = document.getElementById("resumeMenu");
-        var rb = document.getElementById("resumeBtn");
-        rb.addEventListener("click", function (e) {
-          e.stopPropagation();
-          var open = rm.classList.toggle("open");
-          rb.setAttribute("aria-expanded", open);
-        });
-        document.addEventListener("click", function () {
-          rm.classList.remove("open");
-          rb.setAttribute("aria-expanded", "false");
         });
 
         // copy email
